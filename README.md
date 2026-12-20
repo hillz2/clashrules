@@ -36,15 +36,18 @@ Repository ini berisi rule provider dari beberapa sumber yang sering dipakai di 
 
 ## Sumber yang bisa diedit dan file MRS otomatis
 
-File `.yaml` lama sudah diganti dengan format MRS (`*.mrs`) untuk mihomo (Clash Meta). Sumber yang bisa diedit ada di folder [`rule_provider/`](rule_provider/) dalam format `.txt` (satu rule per baris, komentar diawali `#`). Format MRS hanya mendukung `behavior: domain` dan `behavior: ipcidr`.
+File `.yaml` lama sudah diganti dengan format MRS (`*.mrs`) untuk mihomo (Clash Meta). Sumber yang bisa diedit ada di folder [`rule_provider/`](rule_provider/) dalam format `.txt` (satu rule per baris, komentar diawali `#`).
+
+Format MRS hanya mendukung aturan `DOMAIN` / `DOMAIN-SUFFIX` (`behavior: domain`) dan `IP-CIDR` / `IP-CIDR6` (`behavior: ipcidr`). Aturan yang tidak didukung MRS tetap berupa teks biasa dengan `behavior: classical`, dipisah berdasarkan jenisnya agar jelas:
 
 Setiap kali file `rule_provider/*.txt` diubah (misalnya menambah atau menghapus domain), workflow GitHub Actions `.github/workflows/build-mrs.yml` otomatis membangun ulang dan meng-commit:
 
 - `rule_provider/<nama>.mrs` — aturan `DOMAIN` dan `DOMAIN-SUFFIX` (`behavior: domain`, `format: mrs`)
 - `rule_provider/<nama>_ipcidr.mrs` — aturan `IP-CIDR` / `IP-CIDR6` (`behavior: ipcidr`, `format: mrs`)
-- `rule_provider_classical/<nama>.txt` — aturan lain seperti `DOMAIN-KEYWORD` dan `DST-PORT` (`behavior: classical`, `format: text`)
+- `rule_provider_ports/<nama>.txt` — aturan `DST-PORT` (`behavior: classical`, `format: text`)
+- `rule_provider_keywords/<nama>.txt` — aturan `DOMAIN-KEYWORD` (`behavior: classical`, `format: text`)
 
-Edit hanya file sumber di `rule_provider/*.txt`; jangan edit file `.mrs` atau `rule_provider_classical/`.
+Edit hanya file sumber di `rule_provider/*.txt`; jangan edit file `.mrs`, `rule_provider_ports/`, atau `rule_provider_keywords/`.
 
 MRS adalah file biner. Untuk melihat daftar domain di dalamnya, decode kembali dengan mihomo:
 
@@ -69,12 +72,12 @@ Di hasil decode, `+.example.com` berarti `example.com` dan semua subdomain (seta
         path: "./rule_provider/Social_WhatsApp.mrs"
         url: https://raw.githubusercontent.com/hillz2/clashrules/main/rule_provider/Social_WhatsApp.mrs
         interval: 28800 # Update rules every 8 hours
-      Social_WhatsApp_Classical:
+      Social_WhatsApp_Ports:
         type: http
         behavior: classical
         format: text
-        path: "./rule_provider_classical/Social_WhatsApp.txt"
-        url: https://raw.githubusercontent.com/hillz2/clashrules/main/rule_provider_classical/Social_WhatsApp.txt
+        path: "./rule_provider_ports/Social_WhatsApp.txt"
+        url: https://raw.githubusercontent.com/hillz2/clashrules/main/rule_provider_ports/Social_WhatsApp.txt
         interval: 28800 # Update rules every 8 hours
       Commerce_DANA:
         type: http
@@ -83,24 +86,24 @@ Di hasil decode, `+.example.com` berarti `example.com` dan semua subdomain (seta
         path: "./rule_provider/Commerce_DANA.mrs"
         url: https://raw.githubusercontent.com/hillz2/clashrules/main/rule_provider/Commerce_DANA.mrs
         interval: 28800 # Update rules every 8 hours
-      Commerce_DANA_Classical:
+      Commerce_DANA_Domain_Keywords:
         type: http
         behavior: classical
         format: text
-        path: "./rule_provider_classical/Commerce_DANA.txt"
-        url: https://raw.githubusercontent.com/hillz2/clashrules/main/rule_provider_classical/Commerce_DANA.txt
+        path: "./rule_provider_keywords/Commerce_DANA.txt"
+        url: https://raw.githubusercontent.com/hillz2/clashrules/main/rule_provider_keywords/Commerce_DANA.txt
         interval: 28800 # Update rules every 8 hours
     rules:
     # Rules before match global
     - RULE-SET,Social_WhatsApp,DIRECT
-    - RULE-SET,Social_WhatsApp_Classical,DIRECT
+    - RULE-SET,Social_WhatsApp_Ports,DIRECT
     - RULE-SET,Commerce_DANA,DIRECT
-    - RULE-SET,Commerce_DANA_Classical,DIRECT
+    - RULE-SET,Commerce_DANA_Domain_Keywords,DIRECT
     # Listen all connections to GLOBAL proxy
     - MATCH,GLOBAL
     ```
 
-    Untuk daftar yang hanya berisi domain, cukup gunakan file `.mrs`-nya saja (`behavior: domain`, `format: mrs`). Untuk daftar yang hanya berisi port/keyword, gunakan `rule_provider_classical/<nama>.txt` (`behavior: classical`, `format: text`).
+    Untuk daftar yang hanya berisi domain, cukup gunakan file `.mrs`-nya saja (`behavior: domain`, `format: mrs`). Untuk aturan port gunakan `rule_provider_ports/<nama>.txt` (`behavior: classical`, `format: text`); untuk domain keyword gunakan `rule_provider_keywords/<nama>.txt` (`behavior: classical`, `format: text`). Jika satu daftar punya keduanya, tambahkan kedua provider tersebut.
 
 4. Buka **`OpenClash > Settings > General Settings`** lalu atur seperti contoh di bawah ini
 

@@ -1,0 +1,4 @@
+# Generated from rule_provider/Game_FallGuys_Ports.txt; edit the source file instead.
+DOMAIN-KEYWORD,fg-matchmaking-public-service-live-a
+DOMAIN-KEYWORD,social-overlay-launchdarkly-api-prod
+DOMAIN-KEYWORD,social-overlay-token-exchange-api-prod

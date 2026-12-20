@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Build mihomo MRS rule-provider files from readable rule_provider/*.txt sources.
+"""Build mihomo rule-provider files from readable rule_provider/*.txt sources.
 
 For each rule_provider/<name>.txt (one rule per line, optional # comments):
   - DOMAIN / DOMAIN-SUFFIX rules -> rule_provider/<name>.mrs
     (use with behavior: domain, format: mrs)
   - IP-CIDR / IP-CIDR6 rules -> rule_provider/<name>_ipcidr.mrs
     (use with behavior: ipcidr, format: mrs)
-  - Remaining rules (e.g. DOMAIN-KEYWORD, DST-PORT) ->
-    rule_provider_classical/<name>.txt
+  - DST-PORT rules -> rule_provider_ports/<name>.txt
+    (use with behavior: classical, format: text)
+  - DOMAIN-KEYWORD rules -> rule_provider_keywords/<name>.txt
     (use with behavior: classical, format: text)
 
-Stale generated files are removed. Source files are never modified.
+MRS only supports domain and ipcidr rules, so ports and domain keywords
+remain in readable plain-text providers. Stale generated files are removed.
+Source files are never modified.
 """
 from __future__ import annotations
 
@@ -21,7 +24,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 RULE_DIR = ROOT / "rule_provider"
-CLASSICAL_DIR = ROOT / "rule_provider_classical"
+PORTS_DIR = ROOT / "rule_provider_ports"
+KEYWORDS_DIR = ROOT / "rule_provider_keywords"
 
 
 def convert(mihomo: Path, behavior: str, lines: list[str], target: Path) -> None:
@@ -36,6 +40,15 @@ def convert(mihomo: Path, behavior: str, lines: list[str], target: Path) -> None
         raise RuntimeError(f"converter produced an empty file: {target}")
 
 
+def write_text_rules(source: Path, target: Path, rules: list[str]) -> None:
+    target.write_text(
+        f"# Generated from rule_provider/{source.name}; edit the source file instead.\n"
+        + "\n".join(rules)
+        + "\n",
+        encoding="utf-8",
+    )
+
+
 def main() -> int:
     if len(sys.argv) != 2:
         print(f"Usage: {sys.argv[0]} /path/to/mihomo", file=sys.stderr)
@@ -46,11 +59,12 @@ def main() -> int:
         print(f"mihomo binary not found: {mihomo}", file=sys.stderr)
         return 2
 
-    RULE_DIR.mkdir(parents=True, exist_ok=True)
-    CLASSICAL_DIR.mkdir(parents=True, exist_ok=True)
+    for directory in (RULE_DIR, PORTS_DIR, KEYWORDS_DIR):
+        directory.mkdir(parents=True, exist_ok=True)
 
     expected_mrs: set[Path] = set()
-    expected_classical: set[Path] = set()
+    expected_ports: set[Path] = set()
+    expected_keywords: set[Path] = set()
 
     sources = sorted(RULE_DIR.glob("*.txt"))
     if not sources:
@@ -61,7 +75,8 @@ def main() -> int:
         base = source.stem
         domains: list[str] = []
         cidrs: list[str] = []
-        classical: list[str] = []
+        ports: list[str] = []
+        keywords: list[str] = []
 
         for lineno, raw in enumerate(source.read_text(encoding="utf-8").splitlines(), 1):
             line = raw.strip()
@@ -87,8 +102,14 @@ def main() -> int:
                 if not cidr:
                     raise ValueError(f"{source}:{lineno}: empty CIDR: {raw}")
                 cidrs.append(cidr)
+            elif rule_type == "DST-PORT":
+                ports.append(f"DST-PORT,{value}")
+            elif rule_type == "DOMAIN-KEYWORD":
+                keywords.append(f"DOMAIN-KEYWORD,{value}")
             else:
-                classical.append(f"{rule_type},{value}")
+                raise ValueError(
+                    f"{source}:{lineno}: unsupported rule type {rule_type!r}: {raw}"
+                )
 
         if domains:
             target = RULE_DIR / f"{base}.mrs"
@@ -112,18 +133,23 @@ def main() -> int:
             if stale.exists():
                 stale.unlink()
 
-        if classical:
-            target = CLASSICAL_DIR / f"{base}.txt"
-            target.write_text(
-                f"# Generated from rule_provider/{source.name}; edit the source file instead.\n"
-                + "\n".join(classical)
-                + "\n",
-                encoding="utf-8",
-            )
-            expected_classical.add(target)
-            print(f"{target.relative_to(ROOT)}: {len(classical)} classical rules")
+        if ports:
+            target = PORTS_DIR / f"{base}.txt"
+            write_text_rules(source, target, ports)
+            expected_ports.add(target)
+            print(f"{target.relative_to(ROOT)}: {len(ports)} port rules")
         else:
-            stale = CLASSICAL_DIR / f"{base}.txt"
+            stale = PORTS_DIR / f"{base}.txt"
+            if stale.exists():
+                stale.unlink()
+
+        if keywords:
+            target = KEYWORDS_DIR / f"{base}.txt"
+            write_text_rules(source, target, keywords)
+            expected_keywords.add(target)
+            print(f"{target.relative_to(ROOT)}: {len(keywords)} keyword rules")
+        else:
+            stale = KEYWORDS_DIR / f"{base}.txt"
             if stale.exists():
                 stale.unlink()
 
@@ -131,10 +157,11 @@ def main() -> int:
         if path not in expected_mrs:
             path.unlink()
             print(f"removed stale {path.relative_to(ROOT)}")
-    for path in sorted(CLASSICAL_DIR.glob("*.txt")):
-        if path not in expected_classical:
-            path.unlink()
-            print(f"removed stale {path.relative_to(ROOT)}")
+    for directory, expected in ((PORTS_DIR, expected_ports), (KEYWORDS_DIR, expected_keywords)):
+        for path in sorted(directory.glob("*.txt")):
+            if path not in expected:
+                path.unlink()
+                print(f"removed stale {path.relative_to(ROOT)}")
 
     return 0
 

@@ -1,0 +1,3 @@
+# Generated from rule_provider/Others_Google_Meet_Maps_Classroom.txt; edit the source file instead.
+DST-PORT,19302
+DST-PORT,19305

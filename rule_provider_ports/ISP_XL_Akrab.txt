@@ -1,0 +1,4 @@
+# Generated from rule_provider/ISP_XL_Akrab.txt; edit the source file instead.
+DST-PORT,5228
+DST-PORT,5222
+DST-PORT,38211
