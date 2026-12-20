@@ -1,0 +1,2 @@
+DOMAIN-KEYWORD,xx.fbcdn.net
+DOMAIN-KEYWORD,fna.fbcdn.net

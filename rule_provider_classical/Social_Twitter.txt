@@ -1,0 +1,4 @@
+# Generated from rule_provider/Social_Twitter.txt; edit the source file instead.
+DOMAIN-KEYWORD,twitter
+DOMAIN-KEYWORD,twimg
+DOMAIN-KEYWORD,twitpic

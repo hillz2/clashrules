@@ -1,0 +1,2 @@
+DST-PORT,5938
+DOMAIN-SUFFIX,teamviewer.com

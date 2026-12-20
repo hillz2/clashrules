@@ -1,0 +1,3 @@
+# Generated from rule_provider/Game_LostSaga_PC_Ports.txt; edit the source file instead.
+DST-PORT,14009
+DST-PORT,40005

@@ -1,0 +1,17 @@
+# Generated from rule_provider/Social_Tiktok.txt; edit the source file instead.
+DOMAIN-KEYWORD,-tiktok.byteoversea.com
+DOMAIN-KEYWORD,tiktokcdn.com
+DOMAIN-KEYWORD,tiktokv.com
+DOMAIN-KEYWORD,-tiktokcdn-com
+DOMAIN-KEYWORD,-tiktok.
+DOMAIN-KEYWORD,-tiktok-
+DOMAIN-KEYWORD,tiktok-
+DOMAIN-KEYWORD,tiktokcdn-
+DOMAIN-KEYWORD,tiktokcdn
+DOMAIN-KEYWORD,-tt.byteimg.com
+DOMAIN-KEYWORD,-tt-ipv6.byteimg.com
+DOMAIN-KEYWORD,-hs.pstatp.com
+DOMAIN-KEYWORD,-tos.pstatp.com
+DOMAIN-KEYWORD,-mus.pstatp.com
+DOMAIN-KEYWORD,tlivecdn.com
+DOMAIN-KEYWORD,ttlivecdn.com

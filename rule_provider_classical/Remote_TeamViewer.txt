@@ -1,0 +1,2 @@
+# Generated from rule_provider/Remote_TeamViewer.txt; edit the source file instead.
+DST-PORT,5938

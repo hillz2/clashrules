@@ -1,0 +1,6 @@
+# Generated from rule_provider/Stream_Youtube.txt; edit the source file instead.
+DOMAIN-KEYWORD,youtube
+DOMAIN-KEYWORD,googlevideo
+DOMAIN-KEYWORD,gvt2
+DOMAIN-KEYWORD,youtu
+DOMAIN-KEYWORD,ytimg

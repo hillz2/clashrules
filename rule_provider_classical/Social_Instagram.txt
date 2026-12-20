@@ -1,0 +1,2 @@
+# Generated from rule_provider/Social_Instagram.txt; edit the source file instead.
+DOMAIN-KEYWORD,instagram

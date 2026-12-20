@@ -1,0 +1,2 @@
+# Generated from rule_provider/Stream_Spotify_Ports.txt; edit the source file instead.
+DST-PORT,4070

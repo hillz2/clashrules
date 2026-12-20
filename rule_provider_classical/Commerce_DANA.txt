@@ -1,0 +1,5 @@
+# Generated from rule_provider/Commerce_DANA.txt; edit the source file instead.
+DOMAIN-KEYWORD,-ac.alipay.com
+DOMAIN-KEYWORD,-sea.alipay.com
+DOMAIN-KEYWORD,gw-dana.ebuckler
+DOMAIN-KEYWORD,dana.threatcast

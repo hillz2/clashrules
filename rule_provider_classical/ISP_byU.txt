@@ -1,0 +1,2 @@
+# Generated from rule_provider/ISP_byU.txt; edit the source file instead.
+DOMAIN-KEYWORD,byu.id

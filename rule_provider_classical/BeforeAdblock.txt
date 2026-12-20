@@ -1,0 +1,3 @@
+# Generated from rule_provider/BeforeAdblock.txt; edit the source file instead.
+DOMAIN-KEYWORD,nekopoi
+DOMAIN-KEYWORD,cdnkomikindo.xyz

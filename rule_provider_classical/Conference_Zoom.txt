@@ -1,0 +1,5 @@
+# Generated from rule_provider/Conference_Zoom.txt; edit the source file instead.
+DST-PORT,8801
+DST-PORT,8802
+DST-PORT,3478
+DST-PORT,3479

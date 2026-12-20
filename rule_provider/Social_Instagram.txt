@@ -1,0 +1,3 @@
+# Instagram
+DOMAIN-KEYWORD,instagram
+# MATCH is not necessary here, and it will be set under rules: inside config.yml

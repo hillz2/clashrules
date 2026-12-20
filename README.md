@@ -1,4 +1,4 @@
-## Rule Providers for Clash (OpenWrt, iOS, Windows, Linux, Android)
+## Rule Providers for Clash / mihomo / OpenWrt, iOS, Windows, Linux, Android
 Aplikasi yang digunakan:
 - [Clash for Windows](https://github.com/Fndroid/clash_for_windows_pkg/releases)
     
@@ -34,6 +34,26 @@ Repository ini berisi rule provider dari beberapa sumber yang sering dipakai di 
 
 > HARAP MEMBACA DAN MEMAHAMI TIAP BARIS YANG ADA, AGAR KESALAHAN SEPELE BISA DIATASI SENDIRI !
 
+## Sumber yang bisa diedit dan file MRS otomatis
+
+File `.yaml` lama sudah diganti dengan format MRS (`*.mrs`) untuk mihomo (Clash Meta). Sumber yang bisa diedit ada di folder [`rule_provider/`](rule_provider/) dalam format `.txt` (satu rule per baris, komentar diawali `#`). Format MRS hanya mendukung `behavior: domain` dan `behavior: ipcidr`.
+
+Setiap kali file `rule_provider/*.txt` diubah (misalnya menambah atau menghapus domain), workflow GitHub Actions `.github/workflows/build-mrs.yml` otomatis membangun ulang dan meng-commit:
+
+- `rule_provider/<nama>.mrs` — aturan `DOMAIN` dan `DOMAIN-SUFFIX` (`behavior: domain`, `format: mrs`)
+- `rule_provider/<nama>_ipcidr.mrs` — aturan `IP-CIDR` / `IP-CIDR6` (`behavior: ipcidr`, `format: mrs`)
+- `rule_provider_classical/<nama>.txt` — aturan lain seperti `DOMAIN-KEYWORD` dan `DST-PORT` (`behavior: classical`, `format: text`)
+
+Edit hanya file sumber di `rule_provider/*.txt`; jangan edit file `.mrs` atau `rule_provider_classical/`.
+
+MRS adalah file biner. Untuk melihat daftar domain di dalamnya, decode kembali dengan mihomo:
+
+```
+mihomo convert-ruleset domain mrs rule_provider/Social_WhatsApp.mrs Social_WhatsApp.txt
+```
+
+Di hasil decode, `+.example.com` berarti `example.com` dan semua subdomain (setara `DOMAIN-SUFFIX`), sedangkan `example.com` hanya exact match. Anda juga bisa langsung membaca file sumber `rule_provider/*.txt`.
+
 ## Cara Pakai
 1. Ubah file **`config.yaml`** yang kamu punya.
 2. Salin script dibawah ini, lalu letakkan di bawah barisan **`proxy_groups`** (baris dibawah ini hanya contoh, selebihnya silahkan improvisasi sendiri)
@@ -42,25 +62,45 @@ Repository ini berisi rule provider dari beberapa sumber yang sering dipakai di 
     # Rule Providers
     # Check time conversion here https://www.timecalculator.net/hours-to-seconds
     rule-providers:
-      XL_Akrab:
+      Social_WhatsApp:
+        type: http
+        behavior: domain
+        format: mrs
+        path: "./rule_provider/Social_WhatsApp.mrs"
+        url: https://raw.githubusercontent.com/hillz2/clashrules/main/rule_provider/Social_WhatsApp.mrs
+        interval: 28800 # Update rules every 8 hours
+      Social_WhatsApp_Classical:
         type: http
         behavior: classical
-        path: "./rule_provider/XL_Akrab.yaml"
-        url: https://raw.githubusercontent.com/helmiau/clashrules/main/rule_provider/XL_Akrab.yaml
-        interval: 86400 # Update rules every 24 hours
-      Microsoft_Teams:
+        format: text
+        path: "./rule_provider_classical/Social_WhatsApp.txt"
+        url: https://raw.githubusercontent.com/hillz2/clashrules/main/rule_provider_classical/Social_WhatsApp.txt
+        interval: 28800 # Update rules every 8 hours
+      Commerce_DANA:
+        type: http
+        behavior: domain
+        format: mrs
+        path: "./rule_provider/Commerce_DANA.mrs"
+        url: https://raw.githubusercontent.com/hillz2/clashrules/main/rule_provider/Commerce_DANA.mrs
+        interval: 28800 # Update rules every 8 hours
+      Commerce_DANA_Classical:
         type: http
         behavior: classical
-        path: "./rule_provider/Microsoft_Teams.yaml"
-        url: https://raw.githubusercontent.com/helmiau/clashrules/main/rule_provider/Microsoft_Teams.yaml
-        interval: 86400 # Update rules every 24 hours
+        format: text
+        path: "./rule_provider_classical/Commerce_DANA.txt"
+        url: https://raw.githubusercontent.com/hillz2/clashrules/main/rule_provider_classical/Commerce_DANA.txt
+        interval: 28800 # Update rules every 8 hours
     rules:
     # Rules before match global
-    - RULE-SET,XL_Akrab,DIRECT
-    - RULE-SET,Microsoft_Teams,DIRECT
+    - RULE-SET,Social_WhatsApp,DIRECT
+    - RULE-SET,Social_WhatsApp_Classical,DIRECT
+    - RULE-SET,Commerce_DANA,DIRECT
+    - RULE-SET,Commerce_DANA_Classical,DIRECT
     # Listen all connections to GLOBAL proxy
     - MATCH,GLOBAL
     ```
+
+    Untuk daftar yang hanya berisi domain, cukup gunakan file `.mrs`-nya saja (`behavior: domain`, `format: mrs`). Untuk daftar yang hanya berisi port/keyword, gunakan `rule_provider_classical/<nama>.txt` (`behavior: classical`, `format: text`).
 
 4. Buka **`OpenClash > Settings > General Settings`** lalu atur seperti contoh di bawah ini
 
@@ -71,8 +111,7 @@ Repository ini berisi rule provider dari beberapa sumber yang sering dipakai di 
 ## Credits
 - https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Clash
 - https://github.com/zzzt27/clashBlock
-- https://github.com/MasterWifiNetworkSolution/PLATINUM-OPENCLASH
+- https://github.com/MasterWifiNetworkSolution/PLATINUM_OPENCLASH
 - https://github.com/hillz2/openclash_adblock
 - [Number Generator - textmechanic.com](https://textmechanic.com/text-tools/numeration-tools/generate-list-numbers/)
 - [Number Generator - pinetools.com](https://pinetools.com/generate-list-numbers) this is better tool for number generation.
-

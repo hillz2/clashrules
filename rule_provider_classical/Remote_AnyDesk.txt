@@ -1,0 +1,7 @@
+# Generated from rule_provider/Remote_AnyDesk.txt; edit the source file instead.
+DST-PORT,6568
+DST-PORT,50001
+DST-PORT,50002
+DST-PORT,50003
+DST-PORT,6568
+DST-PORT,7070

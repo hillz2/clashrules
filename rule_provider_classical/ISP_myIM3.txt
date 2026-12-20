@@ -1,0 +1,6 @@
+# Generated from rule_provider/ISP_myIM3.txt; edit the source file instead.
+DOMAIN-KEYWORD,myim3api
+DOMAIN-KEYWORD,myim3banner
+DOMAIN-KEYWORD,myim3-he.indosatooredoo
+DOMAIN-KEYWORD,media.kloc
+DOMAIN-KEYWORD,indosatooredoo

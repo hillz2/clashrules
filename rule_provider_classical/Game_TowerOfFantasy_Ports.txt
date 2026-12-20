@@ -1,0 +1,5 @@
+# Generated from rule_provider/Game_TowerOfFantasy_Ports.txt; edit the source file instead.
+DST-PORT,30031
+DST-PORT,30104
+DST-PORT,30194
+DST-PORT,30148

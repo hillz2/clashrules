@@ -1,0 +1,18 @@
+# Generated from rule_provider/Commerce_Shopee_Global.txt; edit the source file instead.
+DOMAIN-KEYWORD,shopee
+DOMAIN-KEYWORD,mall.shopee
+DOMAIN-KEYWORD,electronicproof.ssc.shopee
+DOMAIN-KEYWORD,livestream.shopee
+DOMAIN-KEYWORD,live.shopee
+DOMAIN-KEYWORD,livetech.shopee
+DOMAIN-KEYWORD,chatroom-live.shopee
+DOMAIN-KEYWORD,wallet.airpay
+DOMAIN-KEYWORD,gw.airpay
+DOMAIN-KEYWORD,games.shopee
+DOMAIN-KEYWORD,play.shopee
+DOMAIN-KEYWORD,foody.shopee
+DOMAIN-KEYWORD,rating.shopee
+DOMAIN-KEYWORD,api.shopee
+DOMAIN-KEYWORD,c-api-bit.shopeemobile
+DOMAIN-KEYWORD,cf.shopee
+DOMAIN-KEYWORD,frd.shopee

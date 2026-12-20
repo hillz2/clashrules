@@ -1,0 +1,3 @@
+# Generated from rule_provider/Stream_Spotify_Global.txt; edit the source file instead.
+DOMAIN-KEYWORD,-spotify-com
+DOMAIN-KEYWORD,spotify.com

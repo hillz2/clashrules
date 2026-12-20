@@ -42,16 +42,11 @@ jobs:
       - name: Converting files
         id: generate
         run: |
-          find . -name "*.yaml" -exec sh -c 'mv "$1" "${1%.yaml}.list"' _ {} \;
-          sed -i 's/payload://g' $(grep -rli "payload" rule_provider)
-          sed -i 's/  - //g' $(grep -rli "  -" rule_provider)
-          sed -i 's/  //g' $(grep -rli "  " rule_provider)
-          mv -v rule_provider/* shadowrocket
-          #echo "========= LS RULE PROVIDER ========="
-          #ls rule_provider
-          #echo "========= LS SHADOWROCKET ========="
-          #ls shadowrocket
-          #echo "=========== END LS TASKS =========="
+          mkdir -p shadowrocket
+          for file in rule_provider/*.txt; do
+            name="$(basename "$file" .txt)"
+            cp "$file" "shadowrocket/${name}.list"
+          done
           echo "status=success" >> $GITHUB_OUTPUT
 
       - name: Update GitHub page data

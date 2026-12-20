@@ -1,0 +1,6 @@
+# Generated from rule_provider/Commerce_Jenius.txt; edit the source file instead.
+DOMAIN-KEYWORD,app.btpn
+DOMAIN-KEYWORD,jenius-assets.jenius
+DOMAIN-KEYWORD,api.btpn
+DOMAIN-KEYWORD,btpn.com
+DOMAIN-KEYWORD,jenius.com

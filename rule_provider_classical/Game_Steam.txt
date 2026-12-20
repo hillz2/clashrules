@@ -1,0 +1,4 @@
+# Generated from rule_provider/Game_Steam.txt; edit the source file instead.
+DOMAIN-KEYWORD,steambroadcast
+DOMAIN-KEYWORD,steamstore
+DOMAIN-KEYWORD,steamuserimages

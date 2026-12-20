@@ -1,0 +1,10 @@
+# Generated from rule_provider/Commerce_Shopee.txt; edit the source file instead.
+DOMAIN-KEYWORD,wallet.airpay
+DOMAIN-KEYWORD,gw.airpay
+DOMAIN-KEYWORD,shopeekredit
+DOMAIN-KEYWORD,cdn.scredit
+DOMAIN-KEYWORD,sentry.paylater.scredit
+DOMAIN-KEYWORD,spl-h5.cmf.co.id
+DOMAIN-KEYWORD,api.shopee
+DOMAIN-KEYWORD,c-api-bit.shopeemobile
+DOMAIN-KEYWORD,frd.shopee

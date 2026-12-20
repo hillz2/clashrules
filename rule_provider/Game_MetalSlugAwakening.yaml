@@ -1,5 +1,0 @@
-payload:
-  - DOMAIN,ds.seaprod.msgamesea.com
-  - DOMAIN,report.prod.msgamesea.com
-  - DOMAIN,gs.sg.prod.msgamesea.com
-  - DOMAIN-SUFFIX,listdl.com

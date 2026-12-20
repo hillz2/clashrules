@@ -1,0 +1,7 @@
+# Generated from rule_provider/ISP_XL_Akrab.txt; edit the source file instead.
+DOMAIN-KEYWORD,whatsapp.com
+DOMAIN-KEYWORD,whatsapp.net
+DOMAIN-KEYWORD,whatsapp
+DST-PORT,5228
+DST-PORT,5222
+DST-PORT,38211

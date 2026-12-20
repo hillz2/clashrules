@@ -1,0 +1,37 @@
+name: Build mihomo MRS rule providers
+
+on:
+  push:
+    paths:
+      - "rule_provider/*.txt"
+      - ".github/scripts/build_mrs.py"
+      - ".github/workflows/build-mrs.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: build-mrs
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download mihomo
+        run: |
+          curl -fsSL -o /tmp/mihomo.gz https://github.com/MetaCubeX/mihomo/releases/download/v1.19.35/mihomo-linux-amd64-compatible-v1.19.35.gz
+          gzip -df /tmp/mihomo.gz
+          chmod +x /tmp/mihomo
+
+      - name: Build MRS rule providers
+        run: python3 .github/scripts/build_mrs.py /tmp/mihomo
+
+      - name: Commit generated rule providers
+        uses: stefanzweifel/git-auto-commit-action@v4
+        with:
+          commit_message: Automatic rebuild of MRS rule providers

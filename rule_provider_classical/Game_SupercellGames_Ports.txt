@@ -1,0 +1,2 @@
+# Generated from rule_provider/Game_SupercellGames_Ports.txt; edit the source file instead.
+DST-PORT,9339

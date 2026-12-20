@@ -1,0 +1,5 @@
+# Generated from rule_provider/Remote_Zerotier.txt; edit the source file instead.
+DST-PORT,9993
+DST-PORT,29994
+DST-PORT,40775
+DST-PORT,43215

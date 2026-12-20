@@ -1,0 +1,4 @@
+# Generated from rule_provider/Stream_DisneyHotstar.txt; edit the source file instead.
+DOMAIN-KEYWORD,hotstar.com
+DOMAIN-KEYWORD,hotstarext.com
+DOMAIN-KEYWORD,disneyplus
